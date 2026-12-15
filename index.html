@@ -3,721 +3,770 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rongchan Zhu - Professor of Mathematics</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Rongchan Zhu (朱蓉禅) | Professor of Mathematics</title>
+    <meta name="description" content="Rongchan Zhu, Professor of Mathematics at Beijing Institute of Technology. Research and publications in SPDEs, stochastic analysis and mathematical physics.">
+    <meta name="author" content="Rongchan Zhu">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --ink: #172f49;
+            --muted: #506174;
+            --blue: #1d5685;
+            --rule: #dce5ed;
+            --paper: #fff;
         }
-        
+
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
+            margin: auto;
+            padding: 26px 24px;
             max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
+            color: #293d51;
+            background: #f4f7fa;
+            font: 1rem/1.6 "Segoe UI", system-ui, sans-serif;
+            overflow-wrap: anywhere;
         }
-        
-        header {
-            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+        h1, h2, h3, ul, p { margin: 0; }
+        a { color: var(--blue); text-underline-offset: .22em; }
+        a:hover { text-decoration: underline; }
+        :focus-visible { outline: 3px solid #ba6200; outline-offset: 4px; }
+        :target { scroll-margin-top: 20px; }
+        .skip-link {
+            position: absolute;
+            left: 16px;
+            top: -100px;
+            padding: 10px 18px;
+            z-index: 3;
+            background: white;
+        }
+        .skip-link:focus { top: 8px; }
+        header, .main-content, aside {
+            background: var(--paper);
+            border-radius: 12px;
+            box-shadow: 0 2px 6px #18314909, 0 0 0 1px #1631500c;
+        }
+        .profile {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            border-radius: 12px 12px 0 0;
+            padding: 32px 38px 30px;
             color: white;
-            padding: 40px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(112deg, #193754, #244c74 57%, #38628a);
         }
-        
-        .header-content {
+        .waves {
+            position: absolute;
+            z-index: -1;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 52%;
+            pointer-events: none;
+        }
+        h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+        h1 {
+            font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+            letter-spacing: -.025em;
+            line-height: 1.15;
+        }
+        .chinese-name {
+            display: inline-block;
+            margin-left: .4em;
+            font: 400 .53em/1.3 "STKaiti", "KaiTi", "Songti SC", "SimSun", serif;
+            letter-spacing: .1em;
+            color: #e4f0ff;
+            vertical-align: .12em;
+        }
+        .affiliation { margin: 8px 0 22px; color: #f3f8ff; font-size: 1.12rem; }
+        .affiliation span::before { content: "·"; margin: 0 .65em; color: #b7d4ee; }
+        .contacts, .profiles, .email { display: flex; align-items: center; flex-wrap: wrap; }
+        .contacts { font-size: .96rem; gap: 12px 22px; }
+        .contacts a { color: white; text-decoration: none; }
+        .contacts a:hover, nav a:hover, .pub-links a:hover { text-decoration: underline; }
+        .email { gap: 9px; }
+        .profiles { gap: 6px 21px; padding-left: 22px; border-left: 1px solid #ffffff55; }
+        .profiles a::after, .pub-links a::after, .webinar > a::after, #projects a::after {
+            content: "↗" / "";
+            font: .9em/1 "Segoe UI Symbol", sans-serif;
+            margin-left: .28em;
+        }
+        .profiles a::after { color: #c0dcf3; }
+        .profile :focus-visible { outline-color: white; }
+        nav {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
             flex-wrap: wrap;
+            gap: 0 clamp(21px, 3.1vw, 42px);
+            padding: 0 38px;
         }
-        
-        .personal-info h1 {
-            font-size: 2.8rem;
-            margin-bottom: 5px;
+        nav a {
+            display: block;
+            padding: 14px 0;
+            color: var(--ink);
+            font-size: .975rem;
+            text-decoration: none;
+            font-weight: 600;
         }
-        
-        .personal-info .chinese-name {
-            font-size: 1.8rem;
-            font-weight: 400;
-            margin-bottom: 5px;
-            opacity: 0.9;
-        }
-        
-        .personal-info h2 {
-            font-size: 1.5rem;
-            font-weight: 400;
-            margin-bottom: 15px;
-            opacity: 0.9;
-        }
-        
-        .contact-info {
-            margin-top: 10px;
-        }
-        
-        .contact-info div {
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-        }
-        
-        .contact-info i {
-            margin-right: 10px;
-            width: 20px;
-        }
-        
-        .profile-pic {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            border: 5px solid white;
-            background-color: #ddd;
+        .webinar {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 5rem;
-            color: #4a6491;
+            flex-wrap: wrap;
+            gap: 0 16px;
+            margin-left: auto;
         }
-        
-        .container {
+        .webinar a { color: var(--blue); }
+        .webinar summary {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0;
+            padding: 10px 3px;
+            list-style: none;
+        }
+        .webinar summary::-webkit-details-marker { display: none; }
+        .webinar summary::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border: solid currentColor;
+            border-width: 0 1.5px 1.5px 0;
+            transform: translateY(-2px) rotate(45deg);
+        }
+        .webinar details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+        .webinar-years {
             display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 30px;
-        }
-        
-        .main-content {
-            background: white;
-            padding: 30px;
+            grid-template-columns: repeat(3, 1fr);
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 2;
+            width: min(250px, 100%);
+            padding: 8px;
             border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--rule);
+            box-shadow: 0 6px 20px #1631501a;
+            background: var(--paper);
+            text-align: center;
         }
-        
-        .sidebar {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        .webinar-years a { padding: 10px 0; border-radius: 6px; font-size: .95rem; }
+        .webinar-years a:hover, .webinar-years a:focus-visible { background: #edf4fa; }
+        #projects a { text-decoration: none; }
+        #projects a:hover { text-decoration: underline; }
+        #projects p { margin-top: 6px; }
+
+        main {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(315px, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+            align-items: start;
         }
-        
-        section {
-            margin-bottom: 40px;
-        }
-        
-        h3 {
-            color: #2c3e50;
-            font-size: 1.8rem;
+        .main-content, aside { padding: 26px 32px 32px; min-width: 0; }
+        aside { padding-inline: 27px; }
+        section + section { margin-top: 32px; }
+        h2 {
+            font-size: 1.92rem;
+            color: var(--ink);
+            line-height: 1.24;
             padding-bottom: 10px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #eaeaea;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 16px;
             position: relative;
         }
-        
-        h3:after {
-            content: '';
+        h2::after {
+            content: "";
             position: absolute;
-            left: 0;
-            bottom: -2px;
-            width: 70px;
+            inset: auto auto -1px 0;
+            width: 46px;
             height: 2px;
-            background-color: #4a6491;
+            background: #3873a6;
         }
-        
-        .education-item, .work-item, .service-item {
-            margin-bottom: 25px;
+        aside h2 { font-size: 1.66rem; }
+        aside section > div + div { margin-top: 18px; }
+        .period { color: var(--blue); font-size: .875rem; font-weight: 600; }
+        .degree, .position, .service-title { font-weight: 600; color: var(--ink); }
+        .institution, .organization, .service-details, .pub-authors {
+            color: var(--muted);
+            font-size: .94rem;
         }
-        
-        .period {
-            color: #4a6491;
+        #about p { line-height: 1.72; }
+        summary {
+            margin-top: 9px;
+            padding: 4px 0;
+            color: var(--blue);
+            font-size: .94rem;
             font-weight: 600;
-            margin-bottom: 5px;
+            cursor: pointer;
+            width: fit-content;
         }
-        
-        .degree, .position, .service-title {
-            font-weight: 600;
-            margin-bottom: 3px;
-        }
-        
-        .institution, .organization, .service-details {
-            color: #666;
-        }
-        
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
         .research-areas {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
+            gap: 6px;
+            list-style: none;
+            padding: 8px 0 0;
         }
-        
-        .research-tag {
-            background-color: #eef2f7;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            color: #2c3e50;
-            border-left: 3px solid #4a6491;
-        }
-        
-        .publication-category {
-            margin-bottom: 40px;
-        }
-        
-        .publication-category h4 {
-            color: #4a6491;
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #eaeaea;
-        }
-        
-        .publication-list {
-            list-style-type: none;
-            max-height: 800px;
-            overflow-y: auto;
-            padding-right: 10px;
-        }
-        
-        .publication-list::-webkit-scrollbar {
-            width: 8px;
-        }
-        
-        .publication-list::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 4px;
-        }
-        
-        .publication-list::-webkit-scrollbar-thumb {
-            background: #c1c1c1;
-            border-radius: 4px;
-        }
-        
-        .publication-item {
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #eee;
-            padding-left: 0;
-        }
-        
-        .publication-item:last-child {
-            border-bottom: none;
-        }
-        
-        .pub-title {
-            font-weight: 600;
-            margin-bottom: 8px;
-            display: block;
-            font-size: 1.05rem;
-            color: #2c3e50;
-            line-height: 1.4;
-        }
-        
-        .math-phi {
-            display: inline-flex;
-            align-items: center;
-            vertical-align: -0.08em;
-            white-space: nowrap;
+        .research-areas li {
+            border-radius: 5px;
+            padding: 3px 9px;
+            background: #edf4fa;
+            color: var(--blue);
+            font-size: .875rem;
         }
 
-        .math-scripts {
-            display: inline-flex;
-            flex-direction: column;
-            margin-left: 0.04em;
-            font-size: 0.7em;
-            line-height: 0.8;
+        /* The complete bibliography remains readable without JavaScript. */
+        #publications h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 12px; }
+        #count { font: 400 .9rem/1.4 "Segoe UI", system-ui, sans-serif; color: var(--muted); }
+        #filters { display: flex; gap: 10px; align-items: center; }
+        input, select, button { font: inherit; color: var(--ink); }
+        input, select {
+            background: #fbfcfe;
+            border: 1px solid #bfcfdf;
+            border-radius: 7px;
+            height: 44px;
+            width: 100%;
+            padding: 0 12px;
+            font-size: .94rem;
         }
-
-        .math-scripts sup, .math-scripts sub {
-            font-size: 1em;
-            line-height: 0.8;
-        }
-
-        .pub-authors {
-            color: #666;
-            margin-bottom: 5px;
-            font-size: 0.95rem;
-            font-style: italic;
-        }
-        
-        .pub-venue {
-            color: #4a6491;
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 5px;
-        }
-        
-        .pub-links {
-            margin-top: 8px;
-        }
-        
-        .pub-links a {
-            color: #2c3e50;
-            text-decoration: none;
-            margin-right: 15px;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-        }
-        
-        .pub-links a:hover {
-            color: #4a6491;
+        input::placeholder { color: #55687a; opacity: 1; }
+        .search { flex: 1; min-width: 0; position: relative; }
+        .search svg { position: absolute; left: 13px; top: 13px; color: var(--muted); }
+        input { padding-left: 40px; }
+        select { width: 34%; cursor: pointer; text-overflow: ellipsis; }
+        #clear {
+            background: none;
+            border: 0;
+            padding: 8px 0;
             text-decoration: underline;
+            text-underline-offset: .22em;
+            cursor: pointer;
+            color: var(--blue);
+            font-size: .94rem;
         }
-        
-        .pub-links i {
-            margin-right: 5px;
+        #empty { margin-top: 20px; }
+        .publication-category { margin-top: 24px; }
+        .publication-category + .publication-category { margin-top: 40px; }
+        h3 { font-size: 1.21rem; font-weight: 600; color: var(--blue); line-height: 1.35; }
+        .publication-list { padding: 0; list-style: none; }
+        .publication-item { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+        .publication-item:last-child { padding-bottom: 0; border-bottom: 0; }
+        .pub-title {
+            display: block;
+            color: var(--ink);
+            font-size: 1.065rem;
+            line-height: 1.43;
+            font-weight: 600;
+            margin-bottom: 4px;
         }
-        
-        .links-section {
-            margin-top: 20px;
+        .math-phi { display: inline-flex; align-items: center; white-space: nowrap; }
+        .math-scripts { display: inline-flex; flex-direction: column; margin-left: .045em; }
+        .math-scripts sup, .math-scripts sub { font-size: .68em; line-height: .96; }
+        .pub-venue { font-size: .94rem; font-style: italic; margin: 2px 0; }
+        .pub-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 4px; }
+        .pub-links a { font-size: .92rem; font-weight: 600; text-decoration: none; padding: 2px 0; }
+        footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 28px; }
+        footer p { margin: 8px auto; }
+        #back {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            padding: 10px;
+            background: var(--paper);
+            border: 1px solid #bccfe0;
+            border-radius: 50%;
+            box-shadow: 0 3px 9px #16315016;
         }
-        
-        .links-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
+        #back svg { display: block; }
+        #back:hover { background: #eaf3fa; }
+
+        @media (max-width: 1100px) {
+            nav { justify-content: center; }
+            .webinar { width: 100%; border-top: 1px solid var(--rule); }
+            .webinar > a { padding-block: 10px; }
+            .webinar-years { right: 50%; transform: translateX(50%); }
         }
-        
-        .link-item {
-            display: flex;
-            align-items: center;
-            padding: 12px 15px;
-            background-color: #f5f7fa;
-            border-radius: 8px;
-            text-decoration: none;
-            color: #2c3e50;
-            transition: all 0.3s ease;
-            border-left: 4px solid #4a6491;
+        @media (max-width: 930px) {
+            body { padding: 18px; }
+            main { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+            .profile, nav, .main-content, aside { padding-inline: 25px; }
+            aside { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+            aside section + section { margin-top: 0; }
+            .waves { opacity: .58; }
         }
-        
-        .link-item:hover {
-            background-color: #eef2f7;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        @media (max-width: 680px) {
+            body { padding: 10px; }
+            main { gap: 14px; margin-top: 14px; }
+            aside { display: block; }
+            aside section + section { margin-top: 28px; }
+            .profile { padding: 24px 20px 19px; }
+            .waves { width: 65%; opacity: .28; }
+            h1 { font-size: clamp(1.76rem, 8.6vw, 2.45rem); }
+            .affiliation { margin: 8px 0 15px; font-size: 1rem; line-height: 1.5; }
+            .affiliation span { display: block; }
+            .affiliation span::before { content: none; }
+            .contacts { font-size: .94rem; gap: 6px; flex-direction: column; align-items: start; }
+            .profiles { border: none; padding: 0; gap: 0 16px; }
+            .profiles a { padding-block: 4px; }
+            nav { padding: 5px 12px; justify-content: center; gap: 0 18px; text-wrap: balance; }
+            nav a { padding: 7px 0; font-size: .905rem; }
+            .webinar { margin-top: 4px; gap: 0 12px; }
+            .webinar summary { font-size: .905rem; }
+            .main-content, aside { padding: 20px; }
+            h2 { font-size: 1.68rem; }
+            h3 { font-size: 1.12rem; }
+            #filters { flex-wrap: wrap; }
+            .search { flex-basis: 100%; }
+            select { flex: 1; min-width: 0; }
+            select, input { font-size: 1rem; }
+            .pub-links a { padding-block: 5px; }
+            #back { right: 9px; bottom: 10px; padding: 8px; }
+            footer { padding-inline: 30px; }
         }
-        
-        .link-item i {
-            margin-right: 10px;
-            font-size: 1.2rem;
-            color: #4a6491;
+        @media (max-width: 535px) {
+            nav { max-width: 345px; margin: auto; }
         }
-        
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #666;
-            font-size: 0.9rem;
-            margin-top: 40px;
-            border-top: 1px solid #eee;
+        @media (max-width: 370px) {
+            .webinar { gap: 0 7px; }
+            .webinar > a, .webinar summary { font-size: .84rem; }
+            .profile, .main-content, aside { padding-inline: 16px; }
+            .profiles { gap: 0 13px; font-size: .9rem; }
+            .profiles a::after { content: none; }
+            .profiles a { text-decoration: underline; text-decoration-color: #aac3dd; }
         }
-        
-        @media (max-width: 900px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-            
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .profile-pic {
-                margin-top: 20px;
-                order: -1;
-            }
-            
-            .personal-info {
-                width: 100%;
-            }
-            
-            .links-grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            }
-        }
-        
-        @media (max-width: 600px) {
-            header {
-                padding: 25px;
-            }
-            
-            .personal-info h1 {
-                font-size: 2.2rem;
-            }
-            
-            .personal-info .chinese-name {
-                font-size: 1.5rem;
-            }
-            
-            .main-content, .sidebar {
-                padding: 20px;
-            }
+        @media print {
+            body { font-size: 10.5pt; background: white; padding: 0; }
+            main { display: block; margin-top: 0; }
+            header, .main-content, aside { box-shadow: none; }
+            .profile, .main-content, aside { background: white; padding: 10pt 0; }
+            .profile, .profile *, .profiles a::after { color: black; }
+            .waves, .skip-link, nav, #filters, #back, summary, footer a[href="#top"] { display: none; }
+            .publication-item, aside section > div { break-inside: avoid; }
+            h2, h3 { break-after: avoid; }
         }
     </style>
 </head>
-<body>
+<body id="top">
+    <a class="skip-link" href="#publications">Skip to publications</a>
     <header>
-        <div class="header-content">
-            <div class="personal-info">
-                <h1>Rongchan Zhu</h1>
-                <div class="chinese-name">朱蓉禅</div>
-                <h2>Professor of Mathematics</h2>
-                <div class="contact-info">
-                    <div><i class="fas fa-university"></i> Beijing Institute of Technology</div>
-                    <div><i class="fas fa-envelope"></i> zhurongchan@126.com</div>
+        <div class="profile">
+            <svg class="waves" viewBox="0 0 670 220" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="wave-ink">
+                        <stop stop-color="#b5e5ff" stop-opacity="0"/>
+                        <stop offset=".52" stop-color="#a7dbfd" stop-opacity=".55"/>
+                        <stop offset="1" stop-color="#d0edff" stop-opacity=".82"/>
+                    </linearGradient>
+                </defs>
+                <g fill="none" stroke="url(#wave-ink)" stroke-width="1.1">
+                    <path d="M-5 192 C120 215 156 -42 288 91 S441 206 544 87 S655 -26 720 52"/>
+                    <path d="M-5 189 C120 208 156 -31 288 93 S441 198 544 85 S655 -20 720 56"/>
+                    <path d="M-5 185 C120 201 156 -19 288 94 S441 189 544 84 S655 -14 720 59"/>
+                    <path d="M-5 182 C120 193 156 -8 288 96 S441 181 544 82 S655 -9 720 63"/>
+                    <path d="M-5 179 C120 186 156 4 288 98 S441 172 544 80 S655 -3 720 67"/>
+                    <path d="M-5 175 C120 179 156 15 288 100 S441 164 544 78 S655 3 720 70"/>
+                    <path d="M-5 172 C120 172 156 27 288 101 S441 155 544 77 S655 9 720 74"/>
+                    <path d="M-5 169 C120 164 156 38 288 103 S441 147 544 75 S655 14 720 77"/>
+                    <path d="M-5 165 C120 157 156 50 288 105 S441 138 544 73 S655 20 720 81"/>
+                    <path d="M-5 162 C120 150 156 61 288 107 S441 130 544 72 S655 26 720 85"/>
+                    <path d="M-5 159 C120 143 156 72 288 108 S441 122 544 70 S655 32 720 88"/>
+                    <path d="M-5 155 C120 136 156 84 288 110 S441 113 544 68 S655 38 720 92"/>
+                    <path d="M-5 152 C120 128 156 95 288 112 S441 105 544 67 S655 43 720 96"/>
+                    <path d="M-5 149 C120 121 156 107 288 114 S441 96 544 65 S655 49 720 99"/>
+                    <path d="M-5 145 C120 114 156 118 288 115 S441 88 544 63 S655 55 720 103"/>
+                    <path d="M-5 142 C120 107 156 130 288 117 S441 79 544 61 S655 61 720 106"/>
+                    <path d="M-5 139 C120 99 156 141 288 119 S441 71 544 60 S655 66 720 110"/>
+                    <path d="M-5 135 C120 92 156 153 288 121 S441 62 544 58 S655 72 720 114"/>
+                    <path d="M-5 132 C120 85 156 164 288 122 S441 54 544 56 S655 78 720 117"/>
+                    <path d="M-5 129 C120 78 156 175 288 124 S441 46 544 55 S655 84 720 121"/>
+                    <path d="M-5 125 C120 71 156 187 288 126 S441 37 544 53 S655 90 720 125"/>
+                    <path d="M-5 122 C120 63 156 198 288 128 S441 29 544 51 S655 95 720 128"/>
+                    <path d="M-5 119 C120 56 156 210 288 129 S441 20 544 50 S655 101 720 132"/>
+                    <path d="M-5 115 C120 49 156 221 288 131 S441 12 544 48 S655 107 720 135"/>
+                    <path d="M-5 112 C120 42 156 233 288 133 S441 3 544 46 S655 113 720 139"/>
+                    <path d="M-5 109 C120 34 156 244 288 135 S441 -5 544 44 S655 118 720 143"/>
+                    <path d="M-5 105 C120 27 156 256 288 136 S441 -14 544 43 S655 124 720 146"/>
+                    <path d="M-5 102 C120 20 156 267 288 138 S441 -22 544 41 S655 130 720 150"/>
+                </g>
+            </svg>
+            <h1>Rongchan Zhu <span class="chinese-name" lang="zh-Hans">朱蓉禅</span></h1>
+            <p class="affiliation">Professor of Mathematics <span>Beijing Institute of Technology</span></p>
+            <div class="contacts">
+                <a class="email" href="mailto:zhurongchan@126.com">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                        <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>
+                    </svg>
+                    zhurongchan@126.com
+                </a>
+                <div class="profiles" id="links">
+                    <a href="https://scholar.google.com/citations?user=9CmVSWEAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                    <a href="https://arxiv.org/search/?query=Rongchan+Zhu&amp;searchtype=all&amp;source=header" target="_blank" rel="noopener noreferrer">arXiv</a>
+                    <a href="https://mathscinet.ams.org/mathscinet/author?authorId=901848" target="_blank" rel="noopener noreferrer">MathSciNet</a>
                 </div>
-            </div>
-            <div class="profile-pic">
-                <i class="fas fa-user-graduate"></i>
             </div>
         </div>
+        <nav aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#publications">Publications</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Appointments</a>
+            <a href="#service">Editorial Service</a>
+            <div class="webinar">
+                <a href="https://math.bit.edu.cn/en/Research/Seminars/5c36b861c2724cb49e55e3f7db3f7902.htm" target="_blank" rel="noopener noreferrer">Stochastic Webinar 2026</a>
+                <details id="webinar-archive">
+                    <summary aria-label="Stochastic Webinar archive">Archive</summary>
+                    <div class="webinar-years">
+                        <a href="https://math.bit.edu.cn/kyxs/xsbg/3f5809dd6633420e9645f656b10f2e26.htm" target="_blank" rel="noopener noreferrer" aria-label="Stochastic Webinar 2025">2025</a>
+                        <a href="https://math.bit.edu.cn/kyxs/xsbg/5d6f3f77f0e247d8a2068492ff3b5e5d.htm" target="_blank" rel="noopener noreferrer" aria-label="Stochastic Webinar 2024">2024</a>
+                        <a href="https://math.bit.edu.cn/xsbg/9013d82d3df543ae8737b13db97ebf76.htm" target="_blank" rel="noopener noreferrer" aria-label="Stochastic Webinar 2023">2023</a>
+                        <a href="https://math.bit.edu.cn/xsbg/da8f6186fb5f4b5fa71298fecd1797e1.htm" target="_blank" rel="noopener noreferrer" aria-label="Stochastic Webinar 2022">2022</a>
+                        <a href="https://math.bit.edu.cn/xsbg/f7af27f6b4e64c799b2047c1636e2324.htm" target="_blank" rel="noopener noreferrer" aria-label="Stochastic Webinar 2021">2021</a>
+                        <a href="https://math.bit.edu.cn/xsbg/62f6b2ccae6b42a6ac3128d613bf564b.htm" target="_blank" rel="noopener noreferrer" aria-label="Stochastic Webinar 2020">2020</a>
+                    </div>
+                </details>
+            </div>
+        </nav>
     </header>
-    
-    <div class="container">
+
+    <main>
         <div class="main-content">
             <section id="about">
-                <h3>About</h3>
-                <p>My research focuses on stochastic partial differential equations (SPDEs), stochastic analysis, mathematical physics and Dirichlet form theory. Currently, I am mainly working on stochastic partial differential equations with singular noise and stochastic fluid equations; stochastic quantization and quantum many body.</p>
-                
-                <div class="research-areas">
-                    <div class="research-tag">Stochastic Analysis</div>
-                    <div class="research-tag">SPDEs</div>
-                    <div class="research-tag">Singular SPDEs</div>
-                    <div class="research-tag">Stochastic Quantization</div>
-                    <div class="research-tag">SPDEs in Fluid Dynamics</div>
-                    <div class="research-tag">Dirichlet Forms</div>
-                    <div class="research-tag">Quantum Many Body</div>
-                    <div class="research-tag">Quantum Field Theory</div>
-                    <div class="research-tag">Mathematical Physics</div>
-                    <div class="research-tag">KPZ Equations</div>
-                    <div class="research-tag">Stochastic Navier-Stokes</div>
-                    <div class="research-tag">Stochastic Euler Equations</div>
-                </div>
+                <h2>About</h2>
+                <p>My research focuses on stochastic partial differential equations (SPDEs), stochastic analysis, mathematical physics and Dirichlet form theory. I currently work on SPDEs with singular noise, stochastic fluid equations, stochastic quantization and quantum many-body systems.</p>
+                <details>
+                    <summary>Research topics</summary>
+                    <ul class="research-areas">
+                        <li>Stochastic Analysis</li>
+                        <li>SPDEs</li>
+                        <li>Singular SPDEs</li>
+                        <li>Stochastic Quantization</li>
+                        <li>SPDEs in Fluid Dynamics</li>
+                        <li>Dirichlet Forms</li>
+                        <li>Quantum Many-Body Systems</li>
+                        <li>Quantum Field Theory</li>
+                        <li>Mathematical Physics</li>
+                        <li>KPZ Equations</li>
+                        <li>Stochastic Navier-Stokes</li>
+                        <li>Stochastic Euler Equations</li>
+                    </ul>
+                </details>
             </section>
-            
+
+            <section id="projects">
+                <h2>Projects</h2>
+                <h3><a href="https://github.com/Humanize-Math/Humanize-Anderson" target="_blank" rel="noopener noreferrer">Humanize Anderson</a></h3>
+                <p>Preliminary manuscripts and Lean code for the four-dimensional elliptic Anderson model.</p>
+            </section>
+
             <section id="publications">
-                <h3>Publications</h3>
-                
+                <h2>Publications <span id="count" role="status"></span></h2>
+                <div id="filters" role="search" aria-label="Search publications" hidden>
+                    <div class="search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/>
+                        </svg>
+                        <input type="search" id="query" aria-label="Search by title, coauthor, journal, year or arXiv number" placeholder="Title, author, journal or year">
+                    </div>
+                    <select id="topic" aria-label="Filter by research topic">
+                        <option value="">All topics</option>
+                    </select>
+                    <button id="clear" type="button" hidden>Reset</button>
+                </div>
+                <p id="empty" hidden>No matching papers. Try a different keyword or reset the filters.</p>
+                <noscript>
+                    <a href="#quantization">Quantum fields</a> ·
+                    <a href="#fluids">Fluid dynamics</a> ·
+                    <a href="#spdes">General theory of SPDEs</a>
+                </noscript>
                 <!-- Stochastic quantization and quantum fields -->
-                <div class="publication-category">
-                    <h4>Stochastic Quantization and Quantum Fields</h4>
+                <div class="publication-category" id="quantization" data-topic="Quantum fields">
+                    <h3>Stochastic Quantization and Quantum Fields</h3>
                     <ul class="publication-list">
                         <li class="publication-item">
-                            <span class="pub-title">Derivation of the focusing <span class="math-phi" aria-label="Phi 1 to the power 6">Φ<span class="math-scripts"><sup>6</sup><sub>1</sub></span></span> measure in the optimal mass regime from many-body quantum Gibbs states</span>
+                            <span class="pub-title">Derivation of the focusing <span class="math-phi" role="math" aria-label="Phi subscript 1 superscript 6">Φ<span class="math-scripts"><sup>6</sup><sub>1</sub></span></span> measure in the optimal mass regime from many-body quantum Gibbs states</span>
                             <div class="pub-authors">with Lin Lü, Phan Thành Nam</div>
                             <div class="pub-venue">Accepted for publication in Communications in Mathematical Physics</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2605.25755" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> arXiv:2605.25755</a>
+                                <a href="https://arxiv.org/abs/2605.25755" target="_blank" rel="noopener noreferrer">arXiv:2605.25755</a>
                             </div>
                         </li>
-
                         <li class="publication-item">
                             <span class="pub-title">Makeenko-Migdal equations for 2D Yang-Mills: from lattice to continuum</span>
                             <div class="pub-authors">with Hao Shen, Scott A. Smith</div>
                             <div class="pub-venue">Accepted for publication in Communications in Mathematical Physics</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2412.15422" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv:2412.15422</a>
+                                <a href="https://arxiv.org/abs/2412.15422" target="_blank" rel="noopener noreferrer">arXiv:2412.15422</a>
                             </div>
                         </li>
-
                         <li class="publication-item">
                             <span class="pub-title">Makeenko-Migdal equations for lattice Yang-Mills-Higgs</span>
                             <div class="pub-authors">with Hao Shen, Scott Andrew Smith</div>
                             <div class="pub-venue">Advanced Nonlinear Studies (2026)</div>
                             <div class="pub-links">
-                                <a href="https://doi.org/10.1515/ans-2023-0226" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> Journal</a>
-                                <a href="https://arxiv.org/abs/2512.00570" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv:2512.00570</a>
+                                <a href="https://doi.org/10.1515/ans-2023-0226" target="_blank" rel="noopener noreferrer">Journal</a>
+                                <a href="https://arxiv.org/abs/2512.00570" target="_blank" rel="noopener noreferrer">arXiv:2512.00570</a>
                             </div>
                         </li>
-
                         <li class="publication-item">
                             <span class="pub-title">Langevin dynamics of lattice Yang-Mills-Higgs and applications</span>
                             <div class="pub-authors">with Hao Shen, Xiangchan Zhu</div>
                             <div class="pub-venue">Communications in Mathematical Physics 407, Article 27 (2026)</div>
                             <div class="pub-links">
-                                <a href="https://doi.org/10.1007/s00220-025-05528-7" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> Journal</a>
-                                <a href="https://arxiv.org/abs/2401.13299" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://doi.org/10.1007/s00220-025-05528-7" target="_blank" rel="noopener noreferrer">Journal</a>
+                                <a href="https://arxiv.org/abs/2401.13299" target="_blank" rel="noopener noreferrer">arXiv:2401.13299</a>
                             </div>
                         </li>
-
                         <li class="publication-item">
                             <span class="pub-title">Large N limit of the Langevin dynamics for the spin O(N) model</span>
                             <div class="pub-authors">with Wenjie Ye</div>
                             <div class="pub-venue">arXiv preprint</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2509.13817" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv:2509.13817</a>
+                                <a href="https://arxiv.org/abs/2509.13817" target="_blank" rel="noopener noreferrer">arXiv:2509.13817</a>
                             </div>
                         </li>
                         <li class="publication-item">
-                            <span class="pub-title">Φ43 Theory from many-body quantum Gibbs states</span>
+                            <span class="pub-title"><span class="math-phi" role="math" aria-label="Phi subscript 3 superscript 4">Φ<span class="math-scripts"><sup>4</sup><sub>3</sub></span></span> Theory from many-body quantum Gibbs states</span>
                             <div class="pub-authors">with Phan Thành Nam, Xiangchan Zhu</div>
                             <div class="pub-venue">arXiv preprint</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2502.04884" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv:2502.04884</a>
+                                <a href="https://arxiv.org/abs/2502.04884" target="_blank" rel="noopener noreferrer">arXiv:2502.04884</a>
                             </div>
                         </li>
-
                         <li class="publication-item">
                             <span class="pub-title">Large N limit and 1/N expansion of invariant observables in O(N) linear σ-model via SPDE</span>
                             <div class="pub-authors">with Hao Shen, Xiangchan Zhu</div>
                             <div class="pub-venue">Probability Theory and Related Fields 191(3–4), 853–932 (2025)</div>
                             <div class="pub-links">
-                                <a href="https://doi.org/10.1007/s00440-025-01361-0" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> Journal</a>
-                                <a href="https://arxiv.org/abs/2306.05166" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://doi.org/10.1007/s00440-025-01361-0" target="_blank" rel="noopener noreferrer">Journal</a>
+                                <a href="https://arxiv.org/abs/2306.05166" target="_blank" rel="noopener noreferrer">arXiv:2306.05166</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">A new derivation of the finite N master loop equation for lattice Yang-Mills</span>
                             <div class="pub-authors">with Hao Shen, Scott Smith</div>
-                            <div class="pub-venue">Electron. J. Probab. 29 no. 29, 1--18, 2024</div>
+                            <div class="pub-venue">Electron. J. Probab. 29 no. 29, 1–18, 2024</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2202.00880" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2202.00880" target="_blank" rel="noopener noreferrer">arXiv:2202.00880</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">A Stochastic Analysis Approach to Lattice Yang-Mills at Strong Coupling</span>
                             <div class="pub-authors">with Hao Shen, Xiangchan Zhu</div>
-                            <div class="pub-venue">Communications in Mathematical Physics, 400 (2023), no. 2, 805--851</div>
+                            <div class="pub-venue">Communications in Mathematical Physics, 400 (2023), no. 2, 805–851</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2204.12737" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2204.12737" target="_blank" rel="noopener noreferrer">arXiv:2204.12737</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
-                            <span class="pub-title">An SPDE approach to perturbation theory of Φ42: asymptoticity and short distance behavior</span>
+                            <span class="pub-title">An SPDE approach to perturbation theory of <span class="math-phi" role="math" aria-label="Phi subscript 2 superscript 4">Φ<span class="math-scripts"><sup>4</sup><sub>2</sub></span></span>: asymptoticity and short distance behavior</span>
                             <div class="pub-authors">with Hao Shen, Xiangchan Zhu</div>
-                            <div class="pub-venue">The Annals of Applied Probability, 33(4): 2600-2642, 2023</div>
+                            <div class="pub-venue">The Annals of Applied Probability, 33(4): 2600–2642, 2023</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2108.11312" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2108.11312" target="_blank" rel="noopener noreferrer">arXiv:2108.11312</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Large N Limit of the O(N) Linear Sigma Model in 3D</span>
                             <div class="pub-authors">with Hao Shen, Xiangchan Zhu</div>
-                            <div class="pub-venue">Communications in Mathematical Physics, 394 no.3, 953--1009, 2022</div>
+                            <div class="pub-venue">Communications in Mathematical Physics, 394 no.3, 953–1009, 2022</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2102.02628" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2102.02628" target="_blank" rel="noopener noreferrer">arXiv:2102.02628</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Large N Limit of the O(N) Linear Sigma Model via Stochastic Quantization</span>
                             <div class="pub-authors">with Hao Shen, Scott Smith, Xiangchan Zhu</div>
-                            <div class="pub-venue">The Annals of Probability, 50(1), 131-202, 2022</div>
+                            <div class="pub-venue">The Annals of Probability, 50(1), 131–202, 2022</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2005.09279" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2005.09279" target="_blank" rel="noopener noreferrer">arXiv:2005.09279</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
-                            <span class="pub-title">Dirichlet form associated with the Φ43 model</span>
+                            <span class="pub-title">Dirichlet form associated with the <span class="math-phi" role="math" aria-label="Phi subscript 3 superscript 4">Φ<span class="math-scripts"><sup>4</sup><sub>3</sub></span></span> model</span>
                             <div class="pub-authors">with Xiangchan Zhu</div>
-                            <div class="pub-venue">Electron. J. Probab. 23, no. 78, 1-31, 2018</div>
+                            <div class="pub-venue">Electron. J. Probab. 23, no. 78, 1–31, 2018</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1703.09987" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1703.09987" target="_blank" rel="noopener noreferrer">arXiv:1703.09987</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
-                            <span class="pub-title">Lattice approximation to the dynamical Φ43 model</span>
+                            <span class="pub-title">Lattice approximation to the dynamical <span class="math-phi" role="math" aria-label="Phi subscript 3 superscript 4">Φ<span class="math-scripts"><sup>4</sup><sub>3</sub></span></span> model</span>
                             <div class="pub-authors">with Xiangchan Zhu</div>
-                            <div class="pub-venue">Ann. Probab. 46 no. 1, 397-455, 2018</div>
+                            <div class="pub-venue">Ann. Probab. 46 no. 1, 397–455, 2018</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1508.05613" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1508.05613" target="_blank" rel="noopener noreferrer">arXiv:1508.05613</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Ergodicity for the Stochastic Quantization Problems on the 2D-Torus</span>
                             <div class="pub-authors">with Michael Röckner, Xiangchan Zhu</div>
-                            <div class="pub-venue">Comm. Math. Phys. 352 no. 3, 1061--1090, 2017</div>
+                            <div class="pub-venue">Comm. Math. Phys. 352 no. 3, 1061–1090, 2017</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1606.02102" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1606.02102" target="_blank" rel="noopener noreferrer">arXiv:1606.02102</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
-                            <span class="pub-title">Restricted Markov uniqueness for the stochastic quantization of P(Φ)2 and its applications</span>
+                            <span class="pub-title">Restricted Markov uniqueness for the stochastic quantization of P(Φ)<sub>2</sub> and its applications</span>
                             <div class="pub-authors">with Michael Röckner, Xiangchan Zhu</div>
-                            <div class="pub-venue">J. Funct. Anal. 272 no. 10, 4263-4303, 2017</div>
+                            <div class="pub-venue">J. Funct. Anal. 272 no. 10, 4263–4303, 2017</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1511.08030" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1511.08030" target="_blank" rel="noopener noreferrer">arXiv:1511.08030</a>
                             </div>
                         </li>
                     </ul>
                 </div>
-                
+
                 <!-- Stochastic Fluid dynamics -->
-                <div class="publication-category">
-                    <h4>Stochastic Fluid Dynamics</h4>
+                <div class="publication-category" id="fluids" data-topic="Fluid dynamics">
+                    <h3>Stochastic Fluid Dynamics</h3>
                     <ul class="publication-list">
                         <li class="publication-item">
                             <span class="pub-title">Kolmogorov 4/5 law for the forced 3D Navier–Stokes equations</span>
                             <div class="pub-authors">with Martina Hofmanová, Umberto Pappalettera, Xiangchan Zhu</div>
                             <div class="pub-venue">Stochastics and Partial Differential Equations: Analysis and Computations 13, 2085–2108 (2025)</div>
                             <div class="pub-links">
-                                <a href="https://doi.org/10.1007/s40072-025-00380-1" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> Journal</a>
-                                <a href="https://arxiv.org/abs/2304.14470" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> arXiv:2304.14470</a>
+                                <a href="https://doi.org/10.1007/s40072-025-00380-1" target="_blank" rel="noopener noreferrer">Journal</a>
+                                <a href="https://arxiv.org/abs/2304.14470" target="_blank" rel="noopener noreferrer">arXiv:2304.14470</a>
                             </div>
                         </li>
-                        <!-- 新增论文5 -->
                         <li class="publication-item">
                             <span class="pub-title">A proof of Onsager's conjecture for the stochastic 3D Euler equations</span>
                             <div class="pub-authors">with Huaxiang Lü, Lin Lü</div>
                             <div class="pub-venue">arXiv preprint</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2505.06915" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv:2505.06915</a>
+                                <a href="https://arxiv.org/abs/2505.06915" target="_blank" rel="noopener noreferrer">arXiv:2505.06915</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Non-unique ergodicity for deterministic and stochastic 3D Navier-Stokes and Euler equations</span>
                             <div class="pub-authors">with Martina Hofmanová, Xiangchan Zhu</div>
                             <div class="pub-venue">Archive for Rational Mechanics and Analysis 249, Article 33 (2025)</div>
                             <div class="pub-links">
-                                <a href="https://doi.org/10.1007/s00205-025-02102-2" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> Journal</a>
-                                <a href="https://arxiv.org/abs/2208.08290" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://doi.org/10.1007/s00205-025-02102-2" target="_blank" rel="noopener noreferrer">Journal</a>
+                                <a href="https://arxiv.org/abs/2208.08290" target="_blank" rel="noopener noreferrer">arXiv:2208.08290</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Anomalous and total dissipation due to advection by solutions of randomly forced Navier-Stokes equations</span>
                             <div class="pub-authors">with Martina Hofmanová, Umberto Pappalettera, Xiangchan Zhu</div>
                             <div class="pub-venue">The Annals of Applied Probability 35(5), 3119–3149 (2025)</div>
                             <div class="pub-links">
-                                <a href="https://doi.org/10.1214/25-AAP2168" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> Journal</a>
-                                <a href="https://arxiv.org/abs/2305.08090" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://doi.org/10.1214/25-AAP2168" target="_blank" rel="noopener noreferrer">Journal</a>
+                                <a href="https://arxiv.org/abs/2305.08090" target="_blank" rel="noopener noreferrer">arXiv:2305.08090</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Non-uniqueness of Leray-Hopf solutions for stochastic forced Navier-Stokes equations</span>
                             <div class="pub-authors">with Martina Hofmanová, Xiangchan Zhu</div>
-                            <div class="pub-venue">Electron. J. Probab. 29 (2024) 195, 1-27</div>
+                            <div class="pub-venue">Electron. J. Probab. 29 (2024) 195, 1–27</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2309.03668" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2309.03668" target="_blank" rel="noopener noreferrer">arXiv:2309.03668</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Surface quasi-geostrophic equation perturbed by derivatives of space-time white noise</span>
                             <div class="pub-authors">with Martina Hofmanová, Xiaoyutao Luo, Xiangchan Zhu</div>
-                            <div class="pub-venue">Mathematische Annalen 390:5111-5152, 2024</div>
+                            <div class="pub-venue">Mathematische Annalen 390:5111–5152, 2024</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2308.14358" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2308.14358" target="_blank" rel="noopener noreferrer">arXiv:2308.14358</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">A class of supercritical/critical singular stochastic PDEs: Existence, non-uniqueness, non-Gaussianity, non-unique ergodicity</span>
                             <div class="pub-authors">with Martina Hofmanová, Xiangchan Zhu</div>
                             <div class="pub-venue">J. Funct. Anal. 285(2023), no. 5, Paper No. 110011</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2205.13378" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2205.13378" target="_blank" rel="noopener noreferrer">arXiv:2205.13378</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Non-uniqueness in law of stochastic 3D Navier-Stokes equations</span>
                             <div class="pub-authors">with Martina Hofmanová, Xiangchan Zhu</div>
-                            <div class="pub-venue">J. Eur. Math. Soc. 26, 163--260 (2024)</div>
+                            <div class="pub-venue">J. Eur. Math. Soc. 26, 163–260 (2024)</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1912.11841" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1912.11841" target="_blank" rel="noopener noreferrer">arXiv:1912.11841</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Global existence and non-uniqueness for 3D Navier-Stokes equations with space-time white noise</span>
                             <div class="pub-authors">with Martina Hofmanová, Xiangchan Zhu</div>
                             <div class="pub-venue">Archive for Rational Mechanics and Analysis, 247 (2023), no. 3, Paper No. 46</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2112.14093" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2112.14093" target="_blank" rel="noopener noreferrer">arXiv:2112.14093</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Global-in-time probabilistically strong and Markov solutions to stochastic 3D Navier-Stokes equations: existence and non-uniqueness</span>
                             <div class="pub-authors">with Martina Hofmanová, Xiangchan Zhu</div>
-                            <div class="pub-venue">The Annals of Probability, 2023, Vol. 51, No. 2, 524-579</div>
+                            <div class="pub-venue">The Annals of Probability, 2023, Vol. 51, No. 2, 524–579</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2104.09889" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2104.09889" target="_blank" rel="noopener noreferrer">arXiv:2104.09889</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">On ill- and well-posedness of dissipative martingale solutions to stochastic 3D Euler equations</span>
                             <div class="pub-authors">with Martina Hofmanová, Xiangchan Zhu</div>
-                            <div class="pub-venue">Commun. Pure Appl. Math. Vol. LXXV, 2446--2510 (2022)</div>
+                            <div class="pub-venue">Commun. Pure Appl. Math. Vol. LXXV, 2446–2510 (2022)</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2009.09552" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2009.09552" target="_blank" rel="noopener noreferrer">arXiv:2009.09552</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Random attractor associated with the quasi-geostrophic equation</span>
                             <div class="pub-authors">with Xiangchan Zhu</div>
-                            <div class="pub-venue">J. Dynam. Differential Equations 29, no. 1, 289--322, 2017</div>
+                            <div class="pub-venue">J. Dynam. Differential Equations 29, no. 1, 289–322, 2017</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1303.5970" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1303.5970" target="_blank" rel="noopener noreferrer">arXiv:1303.5970</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Three dimensional Navier-Stokes equation driven by space-time white noise</span>
                             <div class="pub-authors">with Xiangchan Zhu</div>
-                            <div class="pub-venue">Journal of Differential Equations, 259, 4443--4508, 2015</div>
+                            <div class="pub-venue">Journal of Differential Equations, 259, 4443–4508, 2015</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1406.0047" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1406.0047" target="_blank" rel="noopener noreferrer">arXiv:1406.0047</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Sub- and supercritical stochastic quasi-geostrophic equation</span>
                             <div class="pub-authors">with Michael Röckner, Xiangchan Zhu</div>
-                            <div class="pub-venue">The Annals of Probability, 43, No. 3, 1202--1273, 2015</div>
+                            <div class="pub-venue">The Annals of Probability, 43, No. 3, 1202–1273, 2015</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1110.1984" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1110.1984" target="_blank" rel="noopener noreferrer">arXiv:1110.1984</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Local existence and non-explosion of solutions for stochastic fractional partial differential equations driven by multiplicative noise</span>
                             <div class="pub-authors">with Michael Röckner, Xiangchan Zhu</div>
-                            <div class="pub-venue">Stochastic Processes and their Applications, 124 1974--2002, 2014</div>
+                            <div class="pub-venue">Stochastic Processes and their Applications, 124 1974–2002, 2014</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1307.4392" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1307.4392" target="_blank" rel="noopener noreferrer">arXiv:1307.4392</a>
                             </div>
                         </li>
                     </ul>
                 </div>
-                
+
                 <!-- General theory of SPDEs -->
-                <div class="publication-category">
-                    <h4>General Theory of SPDEs</h4>
+                <div class="publication-category" id="spdes" data-topic="General SPDEs">
+                    <h3>General Theory of SPDEs</h3>
                     <ul class="publication-list">
                         <li class="publication-item">
                             <span class="pub-title">Global well-posedness for generalized parabolic Anderson model on the whole plane</span>
                             <div class="pub-authors">with Hao Shen, Xiangchan Zhu</div>
                             <div class="pub-venue">Accepted for publication in Probability Theory and Related Fields</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2606.26681" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> arXiv:2606.26681</a>
+                                <a href="https://arxiv.org/abs/2606.26681" target="_blank" rel="noopener noreferrer">arXiv:2606.26681</a>
                             </div>
                         </li>
-
                         <li class="publication-item">
                             <span class="pub-title">Mean-Field Limit of Nonexchangeable Interacting Diffusions with Singular Kernels</span>
                             <div class="pub-authors">with Zhenfu Wang, Xianliang Zhao</div>
                             <div class="pub-venue">SIAM Journal on Mathematical Analysis 58(3), 2375–2418 (2026)</div>
                             <div class="pub-links">
-                                <a href="https://doi.org/10.1137/24M168129X" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> Journal</a>
-                                <a href="https://arxiv.org/abs/2209.14002" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> arXiv:2209.14002</a>
+                                <a href="https://doi.org/10.1137/24M168129X" target="_blank" rel="noopener noreferrer">Journal</a>
+                                <a href="https://arxiv.org/abs/2209.14002" target="_blank" rel="noopener noreferrer">arXiv:2209.14002</a>
                             </div>
                         </li>
                         <li class="publication-item">
@@ -725,122 +774,115 @@
                             <div class="pub-authors">with Hao Shen, Xiangchan Zhu</div>
                             <div class="pub-venue">Stochastics and Partial Differential Equations: Analysis and Computations 14, 133–160 (2026)</div>
                             <div class="pub-links">
-                                <a href="https://doi.org/10.1007/s40072-025-00358-z" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> Journal</a>
-                                <a href="https://arxiv.org/abs/2402.19137" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://doi.org/10.1007/s40072-025-00358-z" target="_blank" rel="noopener noreferrer">Journal</a>
+                                <a href="https://arxiv.org/abs/2402.19137" target="_blank" rel="noopener noreferrer">arXiv:2402.19137</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Singular kinetic equations and applications</span>
                             <div class="pub-authors">with Zimo Hao, Xicheng Zhang, Xiangchan Zhu</div>
-                            <div class="pub-venue">The Annals of Probability Vol. 52, No. 2, 576--657, 2024</div>
+                            <div class="pub-venue">The Annals of Probability Vol. 52, No. 2, 576–657, 2024</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2108.05042" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2108.05042" target="_blank" rel="noopener noreferrer">arXiv:2108.05042</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Gaussian fluctuations for interacting particle systems with singular kernels</span>
                             <div class="pub-authors">with Zhenfu Wang, Xianliang Zhao</div>
                             <div class="pub-venue">Archive for Rational Mechanics and Analysis, (2023) 247:101</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2105.13201" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2105.13201" target="_blank" rel="noopener noreferrer">arXiv:2105.13201</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Singular HJB equations with applications to KPZ on the real line</span>
                             <div class="pub-authors">with Xicheng Zhang, Xiangchan Zhu</div>
-                            <div class="pub-venue">Probability Theory and Related Fields, 183 no. 3-4, 789--869, 2022</div>
+                            <div class="pub-venue">Probability Theory and Related Fields, 183 no. 3–4, 789–869, 2022</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2007.06783" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/2007.06783" target="_blank" rel="noopener noreferrer">arXiv:2007.06783</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Conservative stochastic 2-dimensional Cahn-Hilliard equation</span>
                             <div class="pub-authors">with Michael Röckner, Huanyu Yang</div>
-                            <div class="pub-venue">The Annals of Applied Probability, Vol. 31, No. 3, 1336-1375, 2021</div>
+                            <div class="pub-venue">The Annals of Applied Probability, Vol. 31, No. 3, 1336–1375, 2021</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1802.04141" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1802.04141" target="_blank" rel="noopener noreferrer">arXiv:1802.04141</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Stochastic heat equation for infinite string with values in manifold</span>
                             <div class="pub-authors">with Xin Chen, Bo Wu, Xiangchan Zhu</div>
-                            <div class="pub-venue">Transactions of the American Mathematical Society, 374(1):407-452, 2021</div>
+                            <div class="pub-venue">Transactions of the American Mathematical Society, 374(1):407–452, 2021</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1812.01942" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1812.01942" target="_blank" rel="noopener noreferrer">arXiv:1812.01942</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">Stochastic Heat Equations with Values in a Manifold via Dirichlet Forms</span>
                             <div class="pub-authors">with Michael Röckner, Bo Wu, Xiangchan Zhu</div>
-                            <div class="pub-venue">SIAM J. Math. Anal., 52(3):2237-2274, 2020</div>
+                            <div class="pub-venue">SIAM J. Math. Anal., 52(3):2237–2274, 2020</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1711.09570" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1711.09570" target="_blank" rel="noopener noreferrer">arXiv:1711.09570</a>
                             </div>
                         </li>
-                        
                         <li class="publication-item">
                             <span class="pub-title">The stochastic reflection problem on a convex set of a Hilbert space and BV functions in a Gelfand triple</span>
                             <div class="pub-authors">with Michael Röckner, Xiangchan Zhu</div>
-                            <div class="pub-venue">The Annals of Probability, 40, 1759-1794, 2012</div>
+                            <div class="pub-venue">The Annals of Probability, 40, 1759–1794, 2012</div>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/1011.3996" target="_blank"><i class="fas fa-external-link-alt"></i> arXiv</a>
+                                <a href="https://arxiv.org/abs/1011.3996" target="_blank" rel="noopener noreferrer">arXiv:1011.3996</a>
                             </div>
                         </li>
                     </ul>
                 </div>
             </section>
         </div>
-        
-        <div class="sidebar">
+
+        <aside aria-label="Academic background">
             <section id="education">
-                <h3>Education</h3>
+                <h2>Education</h2>
                 <div class="education-item">
-                    <div class="period">2010.10 - 2012.3</div>
+                    <div class="period">Oct 2010 – Mar 2012</div>
                     <div class="degree">Ph.D. in Mathematics</div>
                     <div class="institution">Bielefeld University, Germany</div>
                 </div>
                 <div class="education-item">
-                    <div class="period">2007.9 - 2012.7</div>
+                    <div class="period">Sep 2007 – Jul 2012</div>
                     <div class="degree">Ph.D. in Probability</div>
                     <div class="institution">Chinese Academy of Sciences</div>
                 </div>
                 <div class="education-item">
-                    <div class="period">2003.9 - 2007.7</div>
+                    <div class="period">Sep 2003 – Jul 2007</div>
                     <div class="degree">B.S. in Mathematics</div>
                     <div class="institution">Sichuan University</div>
                 </div>
             </section>
-            
+
             <section id="experience">
-                <h3>Academic Appointments</h3>
+                <h2>Academic Appointments</h2>
                 <div class="work-item">
-                    <div class="period">Since 2020.7</div>
+                    <div class="period">Since Jul 2020</div>
                     <div class="position">Professor</div>
                     <div class="organization">Beijing Institute of Technology</div>
                 </div>
                 <div class="work-item">
-                    <div class="period">2016.7 - 2020.7</div>
+                    <div class="period">Jul 2016 – Jul 2020</div>
                     <div class="position">Associate Professor</div>
                     <div class="organization">Beijing Institute of Technology</div>
                 </div>
                 <div class="work-item">
-                    <div class="period">2012.9 - 2016.7</div>
+                    <div class="period">Sep 2012 – Jul 2016</div>
                     <div class="position">Assistant Professor</div>
                     <div class="organization">Beijing Institute of Technology</div>
                 </div>
             </section>
-            
+
             <section id="service">
-                <h3>Editorial Service</h3>
+                <h2>Editorial Service</h2>
                 <div class="service-item">
                     <div class="service-title">Associate Editor</div>
-                    <div class="service-details">The Annals of Applied Probability (2024-2027)</div>
+                    <div class="service-details">The Annals of Applied Probability (2024–2027)</div>
                 </div>
                 <div class="service-item">
                     <div class="service-title">Editorial Board Member</div>
@@ -851,34 +893,95 @@
                     <div class="service-details">Frontiers of Mathematics (2023–present)</div>
                 </div>
             </section>
-            
-            <section id="links">
-                <h3>Links</h3>
-                <div class="links-grid">
-                    <a href="https://scholar.google.com/citations?user=9CmVSWEAAAAJ&hl=zh-CN" class="link-item" target="_blank">
-                        <i class="fab fa-google"></i>
-                        <span>Google Scholar</span>
-                    </a>
-                    <a href="https://arxiv.org/search/?query=Rongchan+Zhu&searchtype=all&source=header" class="link-item" target="_blank">
-                        <i class="fas fa-archive"></i>
-                        <span>arXiv</span>
-                    </a>
-                    <a href="https://mathscinet.ams.org/mathscinet/author?authorId=901848" class="link-item" target="_blank">
-                        <i class="fas fa-book"></i>
-                        <span>MathSciNet</span>
-                    </a>
-                    <a href="#" class="link-item">
-                        <i class="fas fa-link"></i>
-                        <span>More Links</span>
-                    </a>
-                </div>
-            </section>
-        </div>
-    </div>
-    
+        </aside>
+    </main>
+
     <footer>
-        <p>© 2026 Rongchan Zhu. Last updated: November 24, 2026</p>
-        <p>This page is hosted on GitHub Pages. For a complete list of publications, please contact me directly.</p>
+        <a href="#top">Back to top</a>
+        <p>For a complete list of publications, please <a href="mailto:zhurongchan@126.com">contact me</a>.</p>
+        <p>© 2026 Rongchan Zhu · Updated <time datetime="2026-12-15">December 15, 2026</time> · Hosted on GitHub Pages</p>
     </footer>
+    <a id="back" href="#top" aria-label="Back to top" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21V4m-8 8 8-8 8 8"/>
+        </svg>
+    </a>
+
+    <script>
+        const archive = document.getElementById('webinar-archive');
+        document.addEventListener('click', event => {
+            if (!archive.contains(event.target) || event.target.closest('a')) archive.open = false;
+        });
+        document.addEventListener('focusin', event => {
+            if (!archive.contains(event.target)) archive.open = false;
+        });
+        archive.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && archive.open) {
+                archive.open = false;
+                archive.querySelector('summary').focus();
+            }
+        });
+
+        // Read the bibliography directly so each paper only needs to be edited once.
+        const filters = document.getElementById('filters');
+        const query = document.getElementById('query');
+        const topic = document.getElementById('topic');
+        const reset = document.getElementById('clear');
+        const count = document.getElementById('count');
+        const empty = document.getElementById('empty');
+        const back = document.getElementById('back');
+
+        function normalize(text) {
+            return text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/φ/g, 'phi').replace(/[‐‑–—]/g, '-').replace(/\s+/g, ' ').trim();
+        }
+
+        const groups = Array.from(document.querySelectorAll('.publication-category'), group => {
+            const heading = group.querySelector('h3').textContent;
+            topic.add(new Option(group.dataset.topic || heading, group.id));
+            const papers = Array.from(group.querySelectorAll('.publication-item'), item => {
+                const links = Array.from(item.querySelectorAll('a'), a => a.href);
+                return { item, text: normalize([item.textContent, ...links].join(' ')) };
+            });
+            return { group, papers };
+        });
+        const total = groups.reduce((sum, group) => sum + group.papers.length, 0);
+
+        function filterPapers() {
+            const words = normalize(query.value).split(' ').filter(Boolean);
+            let visible = 0;
+            for (const { group, papers } of groups) {
+                const inTopic = !topic.value || group.id === topic.value;
+                let matches = 0;
+                for (const { item, text } of papers) {
+                    item.hidden = !inTopic || !words.every(word => text.includes(word));
+                    if (!item.hidden) matches++;
+                }
+                group.hidden = matches === 0;
+                visible += matches;
+            }
+            reset.hidden = !query.value && !topic.value;
+            count.textContent = reset.hidden ? total + ' papers' : visible + ' of ' + total + ' papers';
+            empty.hidden = visible > 0;
+        }
+
+        query.addEventListener('input', filterPapers);
+        topic.addEventListener('change', filterPapers);
+        reset.addEventListener('click', () => {
+            query.value = '';
+            topic.value = '';
+            filterPapers();
+            query.focus();
+        });
+        filterPapers();
+        filters.hidden = false;
+        window.addEventListener('pageshow', filterPapers);
+
+        function toggleBackLink() {
+            back.hidden = window.scrollY < window.innerHeight * .8;
+        }
+        window.addEventListener('scroll', toggleBackLink, { passive: true });
+        toggleBackLink();
+    </script>
 </body>
 </html>
